@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brew &amp; Bliss Café | A Little Coffee. A Lot of Happiness.</title>
+<style>
+  :root {
+    --brown: #4b2e1e;
+    --brown-dark: #2a1a10;
+    --caramel: #c68b4e;
+    --caramel-light: #e8b77d;
+    --cream: #fbf4e9;
+    --cream-dark: #f1e4cf;
+    --text: #3a2a20;
+    --muted: #7a6455;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--cream); color: var(--text); line-height: 1.6; }
+  h1, h2, h3, .logo { font-family: Georgia, "Times New Roman", serif; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+
+  /* Header */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(251,244,233,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--cream-dark); }
+  .nav { max-width: 1180px; margin: auto; display: flex; align-items: center; justify-content: space-between; padding: 14px 22px; }
+  .logo { font-size: 1.45rem; font-weight: 700; color: var(--brown); text-decoration: none; }
+  .logo span { color: var(--caramel); }
+  nav ul { list-style: none; display: flex; gap: 24px; }
+  nav a { text-decoration: none; color: var(--brown); font-weight: 500; font-size: .95rem; position: relative; }
+  nav a::after { content: ""; position: absolute; left: 0; bottom: -4px; width: 0; height: 2px; background: var(--caramel); transition: .25s; }
+  nav a:hover::after { width: 100%; }
+  .menu-toggle { display: none; background: none; border: none; font-size: 1.6rem; color: var(--brown); cursor: pointer; }
+
+  /* Buttons */
+  .btn { display: inline-block; padding: 12px 28px; border-radius: 999px; text-decoration: none; font-weight: 600; border: 2px solid var(--caramel); transition: .2s; cursor: pointer; font-size: 1rem; }
+  .btn-primary { background: var(--caramel); color: #fff; }
+  .btn-primary:hover { background: var(--brown); border-color: var(--brown); }
+  .btn-outline { background: transparent; color: var(--cream); border-color: var(--cream); }
+  .btn-outline:hover { background: var(--cream); color: var(--brown); }
+
+  /* Hero */
+  .hero { position: relative; min-height: 88vh; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--cream); padding: 100px 22px; overflow: hidden;
+    background: linear-gradient(rgba(42,26,16,.62), rgba(42,26,16,.78)), url("https://images.unsplash.com/photo-1694739369233-2b912f1be3b3?auto=format&fit=crop&w=1800&q=70") center/cover no-repeat, var(--brown); }
+  .hero .tagline { color: var(--caramel-light); letter-spacing: 4px; text-transform: uppercase; font-size: .85rem; margin-bottom: 16px; }
+  .hero h1 { font-size: clamp(2.4rem, 5.5vw, 4.2rem); line-height: 1.12; margin-bottom: 18px; }
+  .hero p { max-width: 600px; margin: 0 auto 34px; font-size: 1.15rem; opacity: .92; }
+  .hero .buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+  /* Sections */
+  section { padding: 90px 22px; }
+  .container { max-width: 1180px; margin: auto; }
+  .section-head { text-align: center; margin-bottom: 46px; }
+  .eyebrow { color: var(--caramel); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .8rem; }
+  .section-head h2 { font-size: clamp(1.9rem, 3.5vw, 2.7rem); color: var(--brown); margin-top: 6px; }
+  .section-head p { max-width: 640px; margin: 12px auto 0; color: var(--muted); }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+  .about-img { border-radius: 24px; overflow: hidden; aspect-ratio: 4/3; box-shadow: 0 24px 48px rgba(75,46,30,.18); background: var(--cream-dark); }
+  .about-img img { width: 100%; height: 100%; object-fit: cover; }
+  .about h2 { font-size: 2.4rem; color: var(--brown); margin: 6px 0 16px; line-height: 1.2; }
+  .about p { color: var(--muted); font-size: 1.05rem; }
+  .values { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+  .values span { background: var(--cream-dark); padding: 8px 16px; border-radius: 999px; font-size: .9rem; font-weight: 600; color: var(--brown); }
+
+  /* Menu */
+  #menu { background: var(--cream-dark); }
+  .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 34px; flex-wrap: wrap; }
+  .tab { background: #fff; border: 1px solid #e2d2bb; color: var(--brown); padding: 9px 22px; border-radius: 999px; cursor: pointer; font-weight: 600; font-size: .95rem; transition: .2s; }
+  .tab.active, .tab:hover { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
+  .menu-card { background: #fff; border-radius: 18px; overflow: hidden; transition: .25s; display: flex; flex-direction: column; }
+  .menu-card:hover { transform: translateY(-5px); box-shadow: 0 16px 32px rgba(75,46,30,.14); }
+  .menu-card .img { aspect-ratio: 4/3; overflow: hidden; background: var(--cream); }
+  .menu-card img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+  .menu-card:hover img { transform: scale(1.07); }
+  .menu-body { padding: 16px 18px 20px; display: flex; flex-direction: column; flex: 1; }
+  .menu-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .menu-body h3 { font-size: 1.12rem; color: var(--brown); }
+  .price { font-weight: 700; color: var(--caramel); font-size: 1.15rem; white-space: nowrap; }
+  .menu-body p { font-size: .88rem; color: var(--muted); margin-top: 4px; }
+  .badge { align-self: flex-start; margin-top: 10px; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; background: var(--cream-dark); color: var(--brown); padding: 3px 10px; border-radius: 999px; }
+  .note { text-align: center; margin-top: 26px; font-size: .85rem; color: var(--muted); }
+
+  /* Flip-card offers */
+  .offers { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 26px; }
+  .flip { perspective: 1200px; height: 300px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; transition: transform .7s cubic-bezier(.4,.2,.2,1); transform-style: preserve-3d; }
+  .flip:hover .flip-inner, .flip.flipped .flip-inner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; border-radius: 22px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 28px; overflow: hidden; }
+  .front { color: #fff; background-size: cover; background-position: center; }
+  .front::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(42,26,16,.35), rgba(42,26,16,.8)); }
+  .front > * { position: relative; }
+  .front .emoji { font-size: 2.8rem; }
+  .front h3 { font-size: 1.6rem; margin-top: 8px; }
+  .front .hint { margin-top: 14px; font-size: .8rem; letter-spacing: 1px; text-transform: uppercase; opacity: .85; border: 1px solid rgba(255,255,255,.5); padding: 5px 14px; border-radius: 999px; }
+  .back { transform: rotateY(180deg); background: var(--brown); color: var(--cream); }
+  .back h3 { color: var(--caramel-light); font-size: 1.4rem; margin-bottom: 10px; }
+  .back p { font-size: 1.05rem; }
+  .back .deal { font-family: Georgia, serif; font-size: 2rem; color: #fff; margin: 10px 0; }
+  .back small { opacity: .75; margin-top: 8px; }
+
+  /* Gallery */
+  #gallery { background: var(--cream-dark); }
+  .gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 230px; gap: 14px; }
+  .g-item { position: relative; border-radius: 18px; overflow: hidden; cursor: zoom-in; background: var(--cream); }
+  .g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s; }
+  .g-item:hover img { transform: scale(1.06); }
+  .g-item .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 30px 16px 14px; color: #fff; font-weight: 600; font-size: .95rem; background: linear-gradient(transparent, rgba(42,26,16,.8)); opacity: 0; transform: translateY(8px); transition: .3s; }
+  .g-item:hover .cap { opacity: 1; transform: none; }
+  .g-item.wide { grid-column: span 2; }
+  .g-item.tall { grid-row: span 2; }
+  .photo-spot { margin-top: 34px; background: #fff; border-radius: 20px; padding: 26px 30px; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: space-between; }
+  .photo-spot h3 { color: var(--brown); font-size: 1.35rem; }
+  .photo-spot p { color: var(--muted); }
+
+  /* Lightbox */
+  .lightbox { position: fixed; inset: 0; background: rgba(20,12,8,.92); display: none; align-items: center; justify-content: center; z-index: 100; padding: 30px; flex-direction: column; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-height: 82vh; max-width: 92vw; border-radius: 14px; }
+  .lightbox .lb-cap { color: var(--cream); margin-top: 14px; font-family: Georgia, serif; font-size: 1.1rem; }
+  .lightbox .close { position: absolute; top: 18px; right: 26px; font-size: 2.2rem; color: #fff; background: none; border: none; cursor: pointer; }
+
+  /* Reviews */
+  .reviews { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; max-width: 880px; margin: auto; }
+  .review { background: #fff; border-radius: 20px; padding: 30px; border: 1px solid var(--cream-dark); }
+  .stars { color: var(--caramel); font-size: 1.2rem; letter-spacing: 2px; }
+  .review blockquote { font-family: Georgia, serif; font-size: 1.2rem; color: var(--brown); margin: 12px 0; }
+  .review cite { font-style: normal; color: var(--muted); font-size: .9rem; }
+
+  /* Contact */
+  #contact { background: var(--brown-dark); color: var(--cream); }
+  #contact .section-head h2 { color: var(--cream); }
+  .contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .info-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 24px; }
+  .info-item .ic { font-size: 1.4rem; width: 50px; height: 50px; border-radius: 50%; background: rgba(198,139,78,.2); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .info-item b { display: block; color: var(--caramel-light); }
+  form { background: rgba(255,255,255,.06); padding: 28px; border-radius: 20px; }
+  label { display: block; font-size: .9rem; margin: 12px 0 5px; color: #d9c8b4; }
+  input, textarea { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.2); background: rgba(255,255,255,.08); color: var(--cream); font: inherit; }
+  input::placeholder, textarea::placeholder { color: #a8927f; }
+  input:focus, textarea:focus { outline: 2px solid var(--caramel); border-color: transparent; }
+  form .btn { margin-top: 18px; width: 100%; }
+  #thanks { display: none; margin-top: 14px; color: var(--caramel-light); font-weight: 600; text-align: center; }
+
+  .highlight { background: var(--caramel); color: #fff; text-align: center; padding: 38px 22px; font-family: Georgia, serif; font-size: clamp(1.2rem, 2.5vw, 1.8rem); }
+  footer { background: var(--brown-dark); color: #a8927f; text-align: center; padding: 26px; font-size: .85rem; border-top: 1px solid rgba(255,255,255,.08); }
+  footer a { color: var(--caramel-light); }
+
+  /* Reveal animation */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s, transform .7s; }
+  .reveal.show { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    .menu-toggle { display: block; }
+    nav ul { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--cream); flex-direction: column; padding: 18px 22px; gap: 14px; border-bottom: 1px solid var(--cream-dark); }
+    nav ul.open { display: flex; }
+    .about, .contact-wrap { grid-template-columns: 1fr; }
+    .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 180px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <a href="#home" class="logo">Brew <span>&amp;</span> Bliss</a>
+    <button class="menu-toggle" aria-label="Open menu" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+    <nav>
+      <ul id="navlinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#offers">Offers</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<!-- 1. Home -->
+<div class="hero" id="home">
+  <div>
+    <div class="tagline">A Little Coffee. A Lot of Happiness.</div>
+    <h1>Brew Happiness,<br>One Cup at a Time!</h1>
+    <p>Welcome to Brew &amp; Bliss, your cozy spot for freshly brewed coffee, delicious treats, and happy moments.</p>
+    <div class="buttons">
+      <a href="#menu" class="btn btn-primary">Explore Menu</a>
+      <a href="#contact" class="btn btn-outline">Visit Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- 2. About -->
+<section id="about">
+  <div class="container about reveal">
+    <div class="about-img">
+      <img src="https://images.unsplash.com/photo-1766250343186-847200b11032?auto=format&fit=crop&w=1000&q=70" alt="Barista making coffee at an espresso machine" loading="lazy">
+    </div>
+    <div>
+      <div class="eyebrow">About Us</div>
+      <h2>More Than Coffee, It's a Feeling!</h2>
+      <p>At Brew &amp; Bliss, we serve quality coffee, fresh treats, and warm smiles. It's the perfect place to relax, connect, and enjoy every sip.</p>
+      <div class="values">
+        <span>☕ Quality Coffee</span>
+        <span>🥐 Fresh Treats</span>
+        <span>😊 Warm Smiles</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Menu -->
+<section id="menu">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Our Menu</div>
+      <h2>Sip, Smile &amp; Savor!</h2>
+    </div>
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-cat="all">All</button>
+      <button class="tab" data-cat="hot">Hot Coffee</button>
+      <button class="tab" data-cat="cold">Cold Drinks</button>
+      <button class="tab" data-cat="bakes">Bakes &amp; Desserts</button>
+      <button class="tab" data-cat="bites">Bites</button>
+    </div>
+    <div class="menu-grid" id="menuGrid"></div>
+    <p class="note">Sample prices. All prices in Indian Rupees (₹).</p>
+  </div>
+</section>
+
+<!-- 4. Offers (flip cards) -->
+<section id="offers">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Special Offers</div>
+      <h2>A Little Extra Happiness!</h2>
+      <p>Hover over a card, or tap it on your phone, to reveal the deal.</p>
+    </div>
+    <div class="offers reveal">
+      <div class="flip" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="face front" style="background-image:url('https://images.unsplash.com/photo-1702090888946-d330cd452f5e?auto=format&fit=crop&w=800&q=70')">
+            <div class="emoji">☀️</div><h3>Morning Magic</h3><span class="hint">Flip to reveal</span>
+          </div>
+          <div class="face back">
+            <h3>☀️ Morning Magic</h3>
+            <div class="deal">50% OFF</div>
+            <p>a Butter Croissant with any Cappuccino.</p>
+            <small>Valid 8 AM – 11 AM daily</small>
+          </div>
+        </div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="face front" style="background-image:url('https://images.unsplash.com/photo-1610143560214-73f246c30093?auto=format&fit=crop&w=800&q=70')">
+            <div class="emoji">🍫</div><h3>Sweet Combo</h3><span class="hint">Flip to reveal</span>
+          </div>
+          <div class="face back">
+            <h3>🍫 Sweet Combo</h3>
+            <div class="deal">₹299</div>
+            <p>Café Mocha + Chocolate Brownie.</p>
+            <small>Available all day</small>
+          </div>
+        </div>
+      </div>
+      <div class="flip" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="face front" style="background-image:url('https://images.unsplash.com/photo-1574365377100-2425f10d20bd?auto=format&fit=crop&w=800&q=70')">
+            <div class="emoji">👯</div><h3>Coffee With Friends</h3><span class="hint">Flip to reveal</span>
+          </div>
+          <div class="face back">
+            <h3>👯 Coffee With Friends</h3>
+            <div class="deal">3rd @ 50%</div>
+            <p>Buy 2 coffees and get the 3rd at 50% off.</p>
+            <small>Bring your besties!</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Gallery -->
+<section id="gallery">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Gallery</div>
+      <h2>Moments Worth Sharing!</h2>
+      <p>Explore our cozy café, handcrafted coffees, and delicious treats. Soft light, warm wood and calm corners make every table a perfect photo spot.</p>
+    </div>
+    <div class="gallery reveal" id="galleryGrid">
+      <div class="g-item wide tall"><img src="https://images.unsplash.com/photo-1741265805852-32186a6d0dd3?auto=format&fit=crop&w=1200&q=70" alt="Cozy café interior with chairs, tables and bar" loading="lazy"><div class="cap">Our cozy main hall</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1709193115053-950be1524df8?auto=format&fit=crop&w=700&q=70" alt="Minimal corner with a blue chair" loading="lazy"><div class="cap">The minimal corner</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1502462041640-b3d7e50d0662?auto=format&fit=crop&w=700&q=70" alt="Latte art in a brown cup" loading="lazy"><div class="cap">Handcrafted latte art</div></div>
+      <div class="g-item tall"><img src="https://images.unsplash.com/photo-1758405155772-ef0f0077375c?auto=format&fit=crop&w=700&q=70" alt="Softly lit interior with window light" loading="lazy"><div class="cap">Golden-hour window seats</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1685439001399-882607f3703a?auto=format&fit=crop&w=700&q=70" alt="Coffee on a table by the window" loading="lazy"><div class="cap">Work &amp; sip</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1767065584025-b1c5ecfbffbb?auto=format&fit=crop&w=700&q=70" alt="Pecan tart with a latte on a wooden table" loading="lazy"><div class="cap">Sweet treats</div></div>
+      <div class="g-item wide"><img src="https://images.unsplash.com/photo-1778142375628-73010ebde16a?auto=format&fit=crop&w=1200&q=70" alt="Modern café interior with artwork and seating" loading="lazy"><div class="cap">The art wall lounge</div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1650758045389-d5f491593b09?auto=format&fit=crop&w=700&q=70" alt="Bright white aesthetic seating area" loading="lazy"><div class="cap">Fireside nook</div></div>
+    </div>
+    <div class="photo-spot reveal">
+      <div>
+        <h3>📸 Planning a photoshoot?</h3>
+        <p>Our neat, naturally lit spaces are perfect for portraits, content shoots and celebrations. Ask us about booking a corner.</p>
+      </div>
+      <a href="#contact" class="btn btn-primary">Book a Shoot</a>
+    </div>
+  </div>
+</section>
+
+<div class="lightbox" id="lightbox">
+  <button class="close" aria-label="Close" onclick="closeLb()">×</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<!-- 6. Reviews -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Customer Reviews</div>
+      <h2>What Our Coffee Lovers Say</h2>
+    </div>
+    <div class="reviews reveal">
+      <div class="review"><div class="stars">★★★★★</div><blockquote>"Amazing coffee and a peaceful atmosphere!"</blockquote><cite>Sample review</cite></div>
+      <div class="review"><div class="stars">★★★★★</div><blockquote>"The perfect place to relax with friends!"</blockquote><cite>Sample review</cite></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Contact -->
+<section id="contact">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow">Contact Us</div>
+      <h2>Let's Catch Up Over Coffee!</h2>
+    </div>
+    <div class="contact-wrap">
+      <div>
+        <div class="info-item"><div class="ic">📍</div><div><b>Address</b>123 Coffee Lane, Cafe City.</div></div>
+        <div class="info-item"><div class="ic">📧</div><div><b>Email</b><a href="mailto:brewblisscafe@gmail.com">brewblisscafe@gmail.com</a></div></div>
+        <div class="info-item"><div class="ic">🕒</div><div><b>Hours</b>Open Daily: 8 AM – 9 PM</div></div>
+      </div>
+      <form id="contactForm">
+        <label for="name">Name</label>
+        <input id="name" required placeholder="Your name">
+        <label for="email">Email</label>
+        <input id="email" type="email" required placeholder="you@example.com">
+        <label for="msg">Message</label>
+        <textarea id="msg" rows="4" required placeholder="Say hello, or ask about a photoshoot booking..."></textarea>
+        <button type="submit" class="btn btn-primary">Contact Us</button>
+        <div id="thanks">Thanks for reaching out! ☕ (Demo only, no message was sent.)</div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="highlight">☕ Good Coffee. Great Moments. Happy Hearts.</div>
+
+<footer>© 2026 Brew &amp; Bliss Café · A Little Coffee. A Lot of Happiness. · Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a></footer>
+
+<script>
+  const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=70`;
+  const menu = [
+    { cat: "hot",   name: "Espresso",          price: 120, desc: "A bold, rich single shot",              img: U("1428550443830-190057dc8098") },
+    { cat: "hot",   name: "Cappuccino",        price: 180, desc: "Rich espresso with velvety foam",       img: U("1564645276275-0c550b92af06"), tag: "Bestseller" },
+    { cat: "hot",   name: "Café Latte",        price: 200, desc: "Smooth espresso with steamed milk",     img: U("1502462041640-b3d7e50d0662") },
+    { cat: "hot",   name: "Café Mocha",        price: 230, desc: "Espresso, chocolate and whipped cream", img: U("1750520335073-2535aa280946") },
+    { cat: "hot",   name: "Turmeric Latte",    price: 210, desc: "Warm, golden and caffeine-free",       img: U("1574365377100-2425f10d20bd"), tag: "New" },
+    { cat: "cold",  name: "Caramel Macchiato", price: 240, desc: "Layered milk, espresso and caramel",    img: U("1517701604599-bb29b565090c"), tag: "Bestseller" },
+    { cat: "cold",  name: "Iced Coffee",       price: 190, desc: "Chilled, bold and refreshing",          img: U("1767471716700-2b3aa77b1ab6") },
+    { cat: "bakes", name: "Chocolate Brownie", price: 150, desc: "Fudgy, warm and chocolatey",            img: U("1610143560214-73f246c30093") },
+    { cat: "bakes", name: "Butter Croissant",  price: 120, desc: "Flaky, golden and freshly baked",       img: U("1702090888946-d330cd452f5e") },
+    { cat: "bakes", name: "Berry Cheesecake",  price: 260, desc: "Creamy cheesecake with fresh berries",  img: U("1730988479310-cddfd20d564c") },
+    { cat: "bakes", name: "Pecan Tart",        price: 220, desc: "Buttery crust with caramel pecans",     img: U("1767065584025-b1c5ecfbffbb") },
+    { cat: "bites", name: "Club Sandwich",     price: 250, desc: "Toasted, loaded and satisfying",        img: U("1521390188846-e2a3a97453a0") },
+    { cat: "bites", name: "Croissant Sandwich",price: 280, desc: "Egg, greens and smoked salmon",         img: U("1696499438657-51b607a1fe28"), tag: "Chef's pick" }
+  ];
+  const grid = document.getElementById("menuGrid");
+  function renderMenu(cat) {
+    grid.innerHTML = menu.filter(m => cat === "all" || m.cat === cat).map(m => `
+      <div class="menu-card">
+        <div class="img"><img src="${m.img}" alt="${m.name}" loading="lazy"></div>
+        <div class="menu-body">
+          <div class="menu-top"><h3>${m.name}</h3><span class="price">₹${m.price}</span></div>
+          <p>${m.desc}</p>
+          ${m.tag ? `<span class="badge">${m.tag}</span>` : ""}
+        </div>
+      </div>`).join("");
+  }
+  renderMenu("all");
+  document.querySelectorAll(".tab").forEach(t => t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    renderMenu(t.dataset.cat);
+  }));
+
+  // Gallery lightbox
+  const lb = document.getElementById("lightbox");
+  document.querySelectorAll(".g-item").forEach(g => g.addEventListener("click", () => {
+    const img = g.querySelector("img");
+    document.getElementById("lbImg").src = img.src.replace(/w=\d+/, "w=1600");
+    document.getElementById("lbImg").alt = img.alt;
+    document.getElementById("lbCap").textContent = g.querySelector(".cap").textContent;
+    lb.classList.add("open");
+  }));
+  function closeLb() { lb.classList.remove("open"); }
+  lb.addEventListener("click", e => { if (e.target === lb) closeLb(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeLb(); });
+
+  // Contact form (demo)
+  document.getElementById("contactForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("thanks").style.display = "block";
+    this.reset();
+  });
+  document.querySelectorAll("#navlinks a").forEach(a =>
+    a.addEventListener("click", () => document.getElementById("navlinks").classList.remove("open")));
+
+  // Scroll reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("show"); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
